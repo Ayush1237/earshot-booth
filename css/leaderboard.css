@@ -1,0 +1,9 @@
+body.lb { display: block; overflow: hidden; padding: 4vh 6vw; }
+.lb-head { display: flex; justify-content: space-between; align-items: baseline; }
+.lb-date { color: var(--muted); font: 700 clamp(20px, 2.4vw, 40px) var(--display); margin: 0; }
+.lb-title { font: 800 clamp(40px, 6vw, 110px)/1 var(--display); margin: 3vh 0 2vh; }
+.lb-board { font-size: clamp(18px, 2.2vw, 40px); max-width: 40em; }
+.lb-board li { padding: 1.2vh 0; }
+.lb-board li.new { color: var(--sky); animation: arrive 1.2s ease-out; }
+@keyframes arrive { from { background: rgba(31, 143, 224, .18); } to { background: transparent; } }
+.lb-foot { position: fixed; bottom: 4vh; left: 6vw; color: var(--muted); font-size: clamp(16px, 1.6vw, 28px); margin: 0; }

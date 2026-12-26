@@ -1,0 +1,22 @@
+{
+  "name": "earshot-booth",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "A 60-second headphone booth game that trains where you hear footsteps from.",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\"",
+    "serve": "node tools/serve.mjs",
+    "smoke": "node tools/smoke.mjs --rounds 2 --length 20",
+    "keyboard": "node tools/keyboard.mjs",
+    "audio-check": "node tools/audio-check.mjs",
+    "soak": "node tools/soak.mjs --sessions 500 --length 3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+out/
+# Match data from the hackathon starter repo is licensed and must never be committed.
+# Earshot does not use it, but keep it out in case a copy lands here.
+stl-hackathon-2026-grid-starter/
+*.zst
+*.jsonl

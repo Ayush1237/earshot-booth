@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Earshot: where did that footstep come from?</title>
+  <meta name="description" content="A 60-second headphone game for an esports booth. Hear footsteps, point to where they came from, and see how accurate your ears really are.">
+  <meta name="theme-color" content="#eef3f6">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/earshot.css">
+</head>
+<body data-screen="attract">
+  <header class="bar">
+    <h1 class="brand">Earshot</h1>
+    <div class="hud" aria-live="off">
+      <div class="hud-item"><span class="hud-label">Score</span><span class="hud-value" id="hud-score">0</span></div>
+      <div class="hud-item"><span class="hud-label">Time</span><span class="hud-value" id="hud-time">1:00</span></div>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section class="side side-left">
+      <!-- attract -->
+      <div class="panel" data-for="attract">
+        <p class="lede">A footstep plays somewhere around you. Point to where you heard it.</p>
+        <p class="sub">60 seconds. Headphones on.</p>
+        <button class="primary" id="btn-play" type="button">Play</button>
+        <p class="hint">Mouse, touch or arrow keys.</p>
+      </div>
+      <!-- check -->
+      <div class="panel" data-for="check">
+        <h2 class="panel-title">Headphone check</h2>
+        <p class="lede" id="check-text">You'll hear a chirp in one ear. Tap that side.</p>
+        <div class="lr">
+          <button class="side-btn" id="btn-left" type="button">Left ear</button>
+          <button class="side-btn" id="btn-right" type="button">Right ear</button>
+        </div>
+        <p class="hint" id="check-status" role="status"></p>
+      </div>
+      <!-- play -->
+      <div class="panel" data-for="play">
+        <p class="stage-name" id="stage-name">Front half</p>
+        <ol class="stage-steps" id="stage-steps" aria-label="Stages">
+          <li>Front half</li><li>Full circle</li><li>Short steps</li><li>Decoy</li>
+        </ol>
+        <p class="hint" id="play-hint">Sounds come only from ahead for now.</p>
+      </div>
+      <!-- results -->
+      <div class="panel" data-for="results initials">
+        <p class="big-score" id="res-score">0</p>
+        <dl class="facts">
+          <div><dt>Typical miss</dt><dd id="res-median">0°</dd></div>
+          <div><dt>Front/back mix-ups</dt><dd id="res-mixups">0</dd></div>
+          <div><dt>Best streak</dt><dd id="res-streak">0</dd></div>
+        </dl>
+        <p class="insight" id="res-insight"></p>
+      </div>
+    </section>
+
+    <figure class="ring-wrap">
+      <svg id="ring" class="ring" viewBox="-500 -500 1000 1000" role="application" aria-label="Direction ring. Use left and right arrows to aim, Enter to answer." tabindex="0"></svg>
+      <figcaption class="legend" data-for="results initials">
+        <span class="key key-truth">where it was</span>
+        <span class="key key-guess">where you pointed</span>
+      </figcaption>
+      <p class="countdown" id="countdown" aria-hidden="true"></p>
+    </figure>
+
+    <section class="side side-right">
+      <div class="panel board-panel" data-for="attract results">
+        <h2 class="panel-title">Today's best ears</h2>
+        <ol class="board" id="board"></ol>
+      </div>
+      <div class="panel" data-for="initials">
+        <h2 class="panel-title" id="initials-title">You made today's board</h2>
+        <p class="sub">Your initials</p>
+        <div class="initials" id="initials" role="group" aria-label="Initials"></div>
+        <button class="primary" id="btn-save" type="button">Save</button>
+      </div>
+      <div class="panel" data-for="results">
+        <button class="secondary" id="btn-done" type="button">Next player</button>
+      </div>
+    </section>
+  </main>
+
+  <p class="sr-only" id="announce" aria-live="polite"></p>
+
+  <dialog id="staff" class="staff">
+    <form method="dialog">
+      <h2>Staff settings</h2>
+      <label>Volume <input type="range" id="staff-volume" min="0" max="100" step="1"></label>
+      <label>Round length
+        <select id="staff-length"><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option><option value="90">90 s</option></select>
+      </label>
+      <p>Rounds played today: <strong id="staff-count">0</strong></p>
+      <div class="staff-actions">
+        <button type="button" id="staff-test">Test both ears</button>
+        <button type="button" id="staff-board">Open leaderboard window</button>
+        <button type="button" id="staff-reset" class="danger">Clear today's board</button>
+        <button value="close">Close</button>
+      </div>
+      <p class="hint">Open this panel with Ctrl + Shift + S.</p>
+    </form>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
